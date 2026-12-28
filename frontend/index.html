@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AdotaPet | Adoção responsável de animais</title>
+  <meta name="description" content="AdotaPet conecta quem precisa encontrar um lar para um animal a quem quer adotar com responsabilidade.">
+  <link rel="icon" href="assets/icons/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/paginas.css">
+</head>
+<body>
+
+  <!-- Cabeçalho -->
+  <header class="topo">
+    <div class="container">
+      <a class="logo" href="index.html"><img src="assets/icons/logo.svg" alt="">AdotaPet</a>
+      <button class="botao-menu" type="button" aria-label="Abrir menu" aria-expanded="false"><i class="icone i-menu"></i></button>
+      <nav class="menu">
+        <a href="index.html" class="ativo">Início</a>
+        <a href="pages/animais.html">Explorar animais</a>
+        <a href="#como-funciona">Como funciona</a>
+        <div class="menu-acoes">
+          <a class="btn btn-claro btn-pequeno" href="pages/login.html" data-deslogado>Entrar</a>
+          <a class="btn btn-primario btn-pequeno" href="pages/cadastro.html" data-deslogado>Criar conta</a>
+          <a class="btn btn-primario btn-pequeno" href="pages/dashboard.html" data-logado hidden>Meu painel</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Apresentação -->
+    <section class="hero">
+      <div class="container">
+        <div>
+          <span class="selo"><i class="icone i-escudo"></i>Adoção responsável</span>
+          <h1>Encontre um novo <span>melhor amigo</span> e dê a ele um lar.</h1>
+          <p>O AdotaPet conecta pessoas que precisam encontrar uma família para um animal a quem deseja adotar com cuidado e responsabilidade.</p>
+          <div class="hero-acoes">
+            <a class="btn btn-primario" href="pages/animais.html"><i class="icone i-busca"></i>Explorar animais</a>
+            <a class="btn btn-secundario" href="pages/dashboard.html#cadastrar"><i class="icone i-mais"></i>Disponibilizar um animal</a>
+          </div>
+          <div class="hero-numeros">
+            <div><strong id="total-disponiveis">—</strong><span>animais esperando um lar</span></div>
+            <div><strong id="total-adotados">—</strong><span>adoções concluídas</span></div>
+          </div>
+        </div>
+        <div class="hero-imagens" aria-hidden="true">
+          <img src="imagens/labrador.webp" alt="">
+          <img src="imagens/gato_siames.webp" alt="">
+          <div class="cartao-flutuante"><i class="icone i-coracao"></i>Cada adoção muda uma vida</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Animais disponíveis -->
+    <section class="secao" id="disponiveis">
+      <div class="container">
+        <div class="secao-titulo">
+          <span class="selo"><i class="icone i-pata"></i>Esperando por você</span>
+          <h2>Animais disponíveis para adoção</h2>
+          <p>Conheça alguns dos animais que procuram uma família agora.</p>
+        </div>
+        <div class="grade-animais" id="lista-destaques"></div>
+        <div class="centro">
+          <a class="btn btn-secundario" href="pages/animais.html">Ver todos os animais</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Como funciona -->
+    <section class="secao secao-cinza" id="como-funciona">
+      <div class="container">
+        <div class="secao-titulo">
+          <h2>Como funciona a adoção</h2>
+          <p>Um processo simples e transparente para quem adota e para quem anuncia.</p>
+        </div>
+        <div class="passos">
+          <div class="passo">
+            <span class="icone-bola"><i class="icone i-usuario"></i></span>
+            <h3>Crie sua conta</h3>
+            <p>Cadastre-se gratuitamente com nome, e-mail e senha.</p>
+          </div>
+          <div class="passo">
+            <span class="icone-bola"><i class="icone i-busca"></i></span>
+            <h3>Encontre um animal</h3>
+            <p>Pesquise por nome e filtre por espécie, porte e sexo.</p>
+          </div>
+          <div class="passo">
+            <span class="icone-bola"><i class="icone i-mensagem"></i></span>
+            <h3>Demonstre interesse</h3>
+            <p>Envie uma mensagem ao responsável contando sobre você e sua casa.</p>
+          </div>
+          <div class="passo">
+            <span class="icone-bola"><i class="icone i-coracao"></i></span>
+            <h3>Adoção concluída</h3>
+            <p>Quando o responsável aceita, o animal ganha um novo lar.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chamada para anunciar -->
+    <section class="secao">
+      <div class="container">
+        <div class="chamada">
+          <div>
+            <h2>Precisa encontrar um lar para um animal?</h2>
+            <p>Cadastre o animal, receba solicitações e escolha a melhor família.</p>
+          </div>
+          <a class="btn btn-primario" href="pages/dashboard.html#cadastrar">Disponibilizar um animal</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Rodapé -->
+  <footer class="rodape">
+    <div class="container">
+      <div class="grade-rodape">
+        <div>
+          <a class="logo" href="index.html"><img src="assets/icons/logo.svg" alt="">AdotaPet</a>
+          <p>Plataforma de adoção responsável de animais. Projeto da disciplina de Desenvolvimento Web da UEPB.</p>
+        </div>
+        <div>
+          <h4>Navegação</h4>
+          <a href="pages/animais.html">Explorar animais</a>
+          <a href="#como-funciona">Como funciona</a>
+          <a href="pages/dashboard.html">Meu painel</a>
+        </div>
+        <div>
+          <h4>Conta</h4>
+          <a href="pages/login.html">Entrar</a>
+          <a href="pages/cadastro.html">Criar conta</a>
+        </div>
+      </div>
+      <div class="creditos">© <span data-ano></span> AdotaPet. Todos os direitos reservados.</div>
+    </div>
+  </footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/home.js"></script>
+</body>
+</html>

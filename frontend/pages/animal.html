@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Detalhes do animal | AdotaPet</title>
+  <link rel="icon" href="../assets/icons/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/paginas.css">
+</head>
+<body>
+
+  <header class="topo">
+    <div class="container">
+      <a class="logo" href="../index.html"><img src="../assets/icons/logo.svg" alt="">AdotaPet</a>
+      <button class="botao-menu" type="button" aria-label="Abrir menu" aria-expanded="false"><i class="icone i-menu"></i></button>
+      <nav class="menu">
+        <a href="../index.html">Início</a>
+        <a href="animais.html" class="ativo">Explorar animais</a>
+        <a href="../index.html#como-funciona">Como funciona</a>
+        <div class="menu-acoes">
+          <a class="btn btn-claro btn-pequeno" href="login.html" data-deslogado>Entrar</a>
+          <a class="btn btn-primario btn-pequeno" href="cadastro.html" data-deslogado>Criar conta</a>
+          <a class="btn btn-primario btn-pequeno" href="dashboard.html" data-logado hidden>Meu painel</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <a class="voltar" href="animais.html"><i class="icone i-voltar"></i>Voltar para a lista</a>
+    <div id="conteudo-animal">
+      <div class="grade-animais"></div>
+    </div>
+  </main>
+
+  <!-- Formulário de interesse (abre ao clicar em "Tenho interesse em adotar") -->
+  <dialog id="modal-interesse">
+    <form class="modal-corpo" id="form-interesse" method="dialog" novalidate>
+      <div class="modal-topo">
+        <h2>Quero adotar <span id="nome-modal"></span></h2>
+        <button class="botao-fechar" type="button" data-fechar aria-label="Fechar"><i class="icone i-fechar"></i></button>
+      </div>
+      <p style="margin:0;color:var(--cinza-suave)">Conte ao responsável um pouco sobre você, sua casa e sua rotina.</p>
+      <div class="alerta" id="alerta-interesse" hidden></div>
+      <div class="campo">
+        <label for="mensagem">Mensagem</label>
+        <textarea id="mensagem" name="mensagem" maxlength="500" required
+          placeholder="Ex.: Moro em casa com quintal, trabalho em home office e já tive cães antes."></textarea>
+        <span class="dica"><span id="contador-mensagem">0</span>/500 caracteres</span>
+        <span class="erro-campo"></span>
+      </div>
+      <div class="modal-acoes">
+        <button class="btn btn-claro" type="button" data-fechar>Cancelar</button>
+        <button class="btn btn-primario" type="submit"><i class="icone i-enviar"></i>Enviar solicitação</button>
+      </div>
+    </form>
+  </dialog>
+
+  <footer class="rodape">
+    <div class="container">
+      <div class="creditos" style="border:0;margin:0;padding:0;">© <span data-ano></span> AdotaPet. Projeto de Desenvolvimento Web da UEPB.</div>
+    </div>
+  </footer>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/ui.js"></script>
+  <script src="../js/animal.js"></script>
+</body>
+</html>

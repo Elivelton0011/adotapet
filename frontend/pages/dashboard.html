@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Meu painel | AdotaPet</title>
+  <link rel="icon" href="../assets/icons/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/dashboard.css">
+</head>
+<body>
+  <!-- Barra do topo (só aparece no celular) -->
+  <div class="topo-movel">
+    <a class="logo" href="../index.html"><img src="../assets/icons/logo.svg" alt="">AdotaPet</a>
+    <button class="botao-sidebar" type="button" aria-label="Abrir menu"><i class="icone i-menu"></i></button>
+  </div>
+  <div class="fundo-sidebar" hidden></div>
+
+  <div class="painel">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <a class="logo" href="../index.html"><img src="../assets/icons/logo.svg" alt="">AdotaPet</a>
+      <nav>
+        <a href="#visao" data-secao="visao"><i class="icone i-grade"></i>Visão geral</a>
+        <a href="animais.html"><i class="icone i-busca"></i>Explorar animais</a>
+        <a href="#meus" data-secao="meus"><i class="icone i-pata"></i>Meus animais</a>
+        <a href="#cadastrar" data-secao="cadastrar"><i class="icone i-mais"></i>Cadastrar animal</a>
+        <a href="#recebidas" data-secao="recebidas"><i class="icone i-mensagem"></i>Solicitações recebidas<span class="contagem" id="contagem-pendentes"></span></a>
+        <a href="#enviadas" data-secao="enviadas"><i class="icone i-enviar"></i>Minhas solicitações</a>
+        <a href="#perfil" data-secao="perfil"><i class="icone i-usuario"></i>Meu perfil</a>
+        <button type="button" class="sair" id="botao-sair"><i class="icone i-sair"></i>Sair</button>
+      </nav>
+      <div class="usuario-mini">
+        <span class="avatar" id="mini-avatar"></span>
+        <div><strong id="mini-nome"></strong><small id="mini-email"></small></div>
+      </div>
+    </aside>
+
+    <main class="conteudo">
+
+      <!-- Visão geral -->
+      <section class="secao-painel" id="secao-visao" hidden>
+        <div class="conteudo-topo">
+          <div><h1 id="saudacao">Olá!</h1><p>Acompanhe seus anúncios e solicitações.</p></div>
+          <a class="btn btn-primario" href="#cadastrar"><i class="icone i-mais"></i>Cadastrar animal</a>
+        </div>
+        <div class="resumo">
+          <div class="cartao-resumo"><span class="icone-bola"><i class="icone i-pata"></i></span><strong id="r-total">—</strong><span>Animais cadastrados</span></div>
+          <div class="cartao-resumo"><span class="icone-bola"><i class="icone i-coracao"></i></span><strong id="r-disponiveis">—</strong><span>Animais disponíveis</span></div>
+          <div class="cartao-resumo"><span class="icone-bola"><i class="icone i-mensagem"></i></span><strong id="r-recebidas">—</strong><span>Solicitações recebidas</span></div>
+          <div class="cartao-resumo"><span class="icone-bola"><i class="icone i-check"></i></span><strong id="r-pendentes">—</strong><span>Solicitações pendentes</span></div>
+        </div>
+        <div class="bloco">
+          <div class="bloco-topo"><h2>Solicitações pendentes</h2><a href="#recebidas">Ver todas</a></div>
+          <div class="lista" id="lista-pendentes-resumo"></div>
+        </div>
+      </section>
+
+      <!-- Meus animais -->
+      <section class="secao-painel" id="secao-meus" hidden>
+        <div class="conteudo-topo">
+          <div><h1>Meus animais</h1><p>Animais que você disponibilizou para adoção.</p></div>
+          <a class="btn btn-primario" href="#cadastrar"><i class="icone i-mais"></i>Novo animal</a>
+        </div>
+        <div class="bloco"><div class="lista" id="lista-meus"></div></div>
+      </section>
+
+      <!-- Cadastrar / editar animal -->
+      <section class="secao-painel" id="secao-cadastrar" hidden>
+        <div class="conteudo-topo">
+          <div><h1 id="titulo-form">Cadastrar animal</h1><p id="subtitulo-form">Preencha os dados do animal que procura um lar.</p></div>
+        </div>
+        <div class="bloco">
+          <div class="alerta" id="alerta-animal" hidden></div>
+          <form class="form-animal" id="form-animal" novalidate>
+            <div class="campo">
+              <label for="a-nome">Nome</label>
+              <input id="a-nome" name="nome" type="text" placeholder="Ex.: Rex" required>
+              <span class="erro-campo"></span>
+            </div>
+            <div class="campo">
+              <label for="a-especie">Espécie</label>
+              <select id="a-especie" name="especie" required>
+                <option value="">Selecione</option>
+                <option value="cachorro">Cachorro</option>
+                <option value="gato">Gato</option>
+                <option value="outro">Outro</option>
+              </select>
+              <span class="erro-campo"></span>
+            </div>
+            <div class="campo">
+              <label for="a-raca">Raça</label>
+              <input id="a-raca" name="raca" type="text" placeholder="Ex.: SRD (vira-lata)" required>
+              <span class="erro-campo"></span>
+            </div>
+            <div class="campo">
+              <label for="a-idade">Idade (anos)</label>
+              <input id="a-idade" name="idade" type="number" min="0" step="1" placeholder="Ex.: 2" required>
+              <span class="dica">Use 0 para filhotes com menos de 1 ano.</span>
+              <span class="erro-campo"></span>
+            </div>
+            <div class="campo">
+              <label for="a-porte">Porte</label>
+              <select id="a-porte" name="porte" required>
+                <option value="">Selecione</option>
+                <option value="pequeno">Pequeno</option>
+                <option value="medio">Médio</option>
+                <option value="grande">Grande</option>
+              </select>
+              <span class="erro-campo"></span>
+            </div>
+            <div class="campo">
+              <label for="a-sexo">Sexo</label>
+              <select id="a-sexo" name="sexo" required>
+                <option value="">Selecione</option>
+                <option value="macho">Macho</option>
+                <option value="femea">Fêmea</option>
+              </select>
+              <span class="erro-campo"></span>
+            </div>
+            <div class="campo inteiro">
+              <label for="a-localizacao">Localização</label>
+              <input id="a-localizacao" name="localizacao" type="text" placeholder="Ex.: Campina Grande - PB" required>
+              <span class="erro-campo"></span>
+            </div>
+            <div class="campo inteiro">
+              <label for="a-descricao">Descrição</label>
+              <textarea id="a-descricao" name="descricao" placeholder="Temperamento, cuidados, vacinas, castração..." required></textarea>
+              <span class="erro-campo"></span>
+            </div>
+            <div class="campo inteiro">
+              <label for="a-imagem">URL da imagem</label>
+              <div class="previa">
+                <img id="previa-imagem" src="../assets/images/sem-foto.svg" alt="Prévia da imagem">
+                <input id="a-imagem" name="imagem" type="url" placeholder="https://exemplo.com/foto.jpg">
+              </div>
+              <span class="dica">Opcional. Use um link que comece com http:// ou https://.</span>
+              <span class="erro-campo"></span>
+            </div>
+            <div class="campo" id="campo-status" hidden>
+              <label for="a-status">Status</label>
+              <select id="a-status" name="status">
+                <option value="disponivel">Disponível</option>
+                <option value="adotado">Adotado</option>
+              </select>
+            </div>
+            <div class="form-acoes">
+              <button class="btn btn-primario" type="submit" id="botao-salvar">Cadastrar animal</button>
+              <a class="btn btn-claro" href="#meus" id="botao-cancelar">Cancelar</a>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- Solicitações recebidas -->
+      <section class="secao-painel" id="secao-recebidas" hidden>
+        <div class="conteudo-topo">
+          <div><h1>Solicitações recebidas</h1><p>Pessoas interessadas nos seus animais.</p></div>
+        </div>
+        <div class="bloco">
+          <div class="bloco-topo">
+            <div class="abas" id="abas-recebidas">
+              <button type="button" data-filtro="pendente" class="ativo">Pendentes</button>
+              <button type="button" data-filtro="todas">Todas</button>
+              <button type="button" data-filtro="respondidas">Respondidas</button>
+            </div>
+          </div>
+          <div class="lista" id="lista-recebidas"></div>
+        </div>
+      </section>
+
+      <!-- Minhas solicitações -->
+      <section class="secao-painel" id="secao-enviadas" hidden>
+        <div class="conteudo-topo">
+          <div><h1>Minhas solicitações</h1><p>Animais pelos quais você demonstrou interesse.</p></div>
+          <a class="btn btn-secundario" href="animais.html"><i class="icone i-busca"></i>Explorar animais</a>
+        </div>
+        <div class="bloco"><div class="lista" id="lista-enviadas"></div></div>
+      </section>
+
+      <!-- Perfil -->
+      <section class="secao-painel" id="secao-perfil" hidden>
+        <div class="conteudo-topo"><div><h1>Meu perfil</h1><p>Dados da sua conta no AdotaPet.</p></div></div>
+        <div class="bloco">
+          <div class="perfil">
+            <span class="avatar" id="perfil-avatar"></span>
+            <div><h2 id="perfil-nome"></h2><p style="margin:4px 0 0;color:var(--cinza-suave)" id="perfil-email"></p></div>
+          </div>
+          <div class="dados-perfil">
+            <div><span>Membro desde</span><strong id="perfil-data">—</strong></div>
+            <div><span>Animais cadastrados</span><strong id="perfil-animais">—</strong></div>
+            <div><span>Solicitações enviadas</span><strong id="perfil-enviadas">—</strong></div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/ui.js"></script>
+  <script src="../js/dashboard.js"></script>
+</body>
+</html>

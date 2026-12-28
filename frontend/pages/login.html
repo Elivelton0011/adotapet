@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Entrar | AdotaPet</title>
+  <link rel="icon" href="../assets/icons/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/paginas.css">
+</head>
+<body>
+  <div class="pagina-auth">
+    <aside class="auth-lado">
+      <a class="logo" href="../index.html"><img src="../assets/icons/logo.svg" alt="">AdotaPet</a>
+      <div>
+        <h2>Que bom ver você de novo.</h2>
+        <p>Entre para acompanhar suas solicitações, gerenciar seus anúncios e responder interessados.</p>
+      </div>
+      <i class="icone i-pata marca-dagua" aria-hidden="true"></i>
+    </aside>
+
+    <main class="auth-form">
+      <div class="auth-caixa">
+        <a class="logo auth-logo-movel" href="../index.html"><img src="../assets/icons/logo.svg" alt="">AdotaPet</a>
+        <h1>Entrar</h1>
+        <p>Use o e-mail e a senha da sua conta.</p>
+
+        <div class="alerta" id="alerta" hidden></div>
+
+        <form id="form-login" novalidate>
+          <div class="campo">
+            <label for="email">E-mail</label>
+            <input type="email" id="email" name="email" autocomplete="email" placeholder="voce@email.com" required>
+            <span class="erro-campo"></span>
+          </div>
+          <div class="campo">
+            <label for="senha">Senha</label>
+            <input type="password" id="senha" name="senha" autocomplete="current-password" placeholder="Sua senha" required>
+            <span class="erro-campo"></span>
+          </div>
+          <button class="btn btn-primario btn-bloco" type="submit">Entrar</button>
+        </form>
+
+        <p class="auth-rodape">Ainda não tem conta? <a href="cadastro.html">Crie a sua</a></p>
+        <p class="auth-rodape"><a href="../index.html">Voltar para o início</a></p>
+      </div>
+    </main>
+  </div>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/ui.js"></script>
+  <script src="../js/login.js"></script>
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Explorar animais | AdotaPet</title>
+  <link rel="icon" href="../assets/icons/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/paginas.css">
+</head>
+<body>
+
+  <header class="topo">
+    <div class="container">
+      <a class="logo" href="../index.html"><img src="../assets/icons/logo.svg" alt="">AdotaPet</a>
+      <button class="botao-menu" type="button" aria-label="Abrir menu" aria-expanded="false"><i class="icone i-menu"></i></button>
+      <nav class="menu">
+        <a href="../index.html">Início</a>
+        <a href="animais.html" class="ativo">Explorar animais</a>
+        <a href="../index.html#como-funciona">Como funciona</a>
+        <div class="menu-acoes">
+          <a class="btn btn-claro btn-pequeno" href="login.html" data-deslogado>Entrar</a>
+          <a class="btn btn-primario btn-pequeno" href="cadastro.html" data-deslogado>Criar conta</a>
+          <a class="btn btn-primario btn-pequeno" href="dashboard.html" data-logado hidden>Meu painel</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="cabecalho-pagina">
+      <div class="container">
+        <h1>Explorar animais</h1>
+        <p>Todos os animais abaixo estão disponíveis para adoção.</p>
+
+        <form class="filtros" id="filtros" role="search">
+          <div class="campo busca">
+            <label for="busca">Buscar por nome</label>
+            <i class="icone i-busca"></i>
+            <input type="search" id="busca" name="busca" placeholder="Ex.: Rex">
+          </div>
+          <div class="campo">
+            <label for="especie">Espécie</label>
+            <select id="especie" name="especie">
+              <option value="">Todas</option>
+              <option value="cachorro">Cachorro</option>
+              <option value="gato">Gato</option>
+              <option value="outro">Outro</option>
+            </select>
+          </div>
+          <div class="campo">
+            <label for="porte">Porte</label>
+            <select id="porte" name="porte">
+              <option value="">Todos</option>
+              <option value="pequeno">Pequeno</option>
+              <option value="medio">Médio</option>
+              <option value="grande">Grande</option>
+            </select>
+          </div>
+          <div class="campo">
+            <label for="sexo">Sexo</label>
+            <select id="sexo" name="sexo">
+              <option value="">Todos</option>
+              <option value="macho">Macho</option>
+              <option value="femea">Fêmea</option>
+            </select>
+          </div>
+          <button class="btn btn-claro" type="reset">Limpar</button>
+        </form>
+      </div>
+    </section>
+
+    <section class="container" style="padding-bottom: 80px;">
+      <p class="contador" id="contador" aria-live="polite"></p>
+      <div class="grade-animais" id="lista-animais"></div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <div class="container">
+      <div class="creditos" style="border:0;margin:0;padding:0;">© <span data-ano></span> AdotaPet. Projeto de Desenvolvimento Web da UEPB.</div>
+    </div>
+  </footer>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/ui.js"></script>
+  <script src="../js/animais.js"></script>
+</body>
+</html>

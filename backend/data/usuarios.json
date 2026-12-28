@@ -1,0 +1,51 @@
+[
+  {
+    "id": 1,
+    "nome": "Ana Souza",
+    "email": "ana@email.com",
+    "senha": "4c0de7346fc3440a85ac19725cc0a656:e1d7bbf3c98e0df08452c10b86014ce091ca3fc1f00feeca1ebc1fa6ba681bed533f8fa6fd4196790f2cb88dccc2499f7b0b552e4043acb1d9d4925991813a48",
+    "dataCadastro": "2026-12-18T21:35:12.192Z"
+  },
+  {
+    "id": 2,
+    "nome": "Lívia Karolyne Silva Ferreira Carvalho",
+    "email": "liviakarolyne@exemplo.com",
+    "senha": "2a1609fa213c5f1e5953c12af15cf2e1:1e2490dcf9c1700b39c789230ab5766805d05daa08f78b51a0b91220e3133741398b1c1a3ad7b7571511ca753e2ed5ac9132a5a0280b074cbb2fb1264d56ddee",
+    "dataCadastro": "2026-12-22T18:13:36.185Z"
+  },
+  {
+    "id": 3,
+    "nome": "Jessica Martins Fernandes",
+    "email": "jessfernandes@gmail.com",
+    "senha": "5cf152f1cb09c75ebf1ba84e82bfd0ec:414d74e22ef41637284092db312a92049002f7966a90f7bae1b6f9c70f5d3e5bcade9a4305db87931237b7481f164fb4b560e742dd12e5a46cc3c62b0bd23f3d",
+    "dataCadastro": "2026-12-24T18:38:47.661Z"
+  },
+  {
+    "id": 4,
+    "nome": "Elivelton Chaves De Luna",
+    "email": "eliveltonchaves@gmail.com",
+    "senha": "63310828f4e58803927a3854b31feccd:ad3792f261d655c6e80ec86eb17905e021784928b0b298e1fe8a2959c108a7708e52c2e9fdfcf84c02614f24746ea76d08e75e32523ca52b04ba6a3b8b7eb68a",
+    "dataCadastro": "2026-12-24T19:07:14.110Z"
+  },
+  {
+    "id": 5,
+    "nome": "Lucas Cauã Barbosa Marçal",
+    "email": "lucascaua@gmail.com",
+    "senha": "9f8f3d9d66f1ee4aa0622f534393eab2:66004f130e57f042db804cca95f932e9c92754c6f8c22f3e2be66eabfffc0c87e1813dd584678bef99ab4a7d0c43649348653935b7e11b8dc2d12be2a07c1314",
+    "dataCadastro": "2026-12-24T19:07:14.149Z"
+  },
+  {
+    "id": 6,
+    "nome": "Maria Livia Stelmann Vito de Araujo",
+    "email": "mliviastelmann@gmail.com",
+    "senha": "26a0c4f2c9be9a629b1f82d2da08835d:3b00c0eab42b5806322d042db0b1d6255a43ba6aeec51d0180d2fba9895c231f44f1b61c208a76b7244d6bd810ab8cc85dee7547c23cdbdba1a2247cf2ab6228",
+    "dataCadastro": "2026-12-24T19:07:14.184Z"
+  },
+  {
+    "id": 7,
+    "nome": "Rennato Ayran dos Santos Ferreira",
+    "email": "rennatoayran@gmail.com",
+    "senha": "53cebaa99b7d98318034e1aebd916208:46091b6a2c38ea9f2057e7ac4d3e0510e612f02e3bbe04f634bdf172f4737fe63e4ec7012ec77341cb46a74319647503fd3ddd3de8d6a1998917165549fad7ed",
+    "dataCadastro": "2026-12-24T19:07:14.222Z"
+  }
+]
